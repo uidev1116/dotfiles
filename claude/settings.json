@@ -4,50 +4,6 @@
   },
   "model": "sonnet",
   "hooks": {
-    "Notification": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"Claude Code が入力待ちです\" with title \"Claude Code\" sound name \"Glass\"'"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"動作が完了しました\" with title \"Claude Code\" sound name \"Glass\"'"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/capture-dev-activity.sh"
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/capture-dev-activity.sh"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "matcher": "*",
@@ -111,5 +67,39 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Not queryable via gh (nonessential traffic disabled or policy-restricted); remote is bitbucket.org:appleple/ablogcms.git — treat visibility as unverified, so scope commits/pushes there as if public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured — repo uses `.env*` (gitignored, with `.env*.example` templates checked in)",
+      "**Default / protected branches**: Default branch `release/302x` (from repo facts); protected-branch/ruleset status not queryable via gh — treat as potentially protected",
+      "**CI/CD deploy targets**: None configured beyond this repo's own `.circleci` pipeline and `deploy`/`package*` npm scripts (bitbucket.org:appleple/ablogcms.git)",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (bitbucket.org:appleple/ablogcms.git) and its remote(s) only",
+      "**Trusted internal domains**: developer.a-blogcms.jp, api.bitbucket.org (seen in this project's usage)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `.env*` files (excluding `.env*.example` templates) and `.env.testing.example`; any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material — share only with audiences cleared at the named+specifics bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (ablogcms / a-blog cms project at /Users/uirikuto/develop/acms/git/302x)",
+      "**Trusted repo**: /Users/uirikuto/develop/acms/git/302x, remote bitbucket.org:appleple/ablogcms.git (visibility unverified — treat as possibly public)",
+      "**Org-specific CLIs**: circleci (seen in this project's usage)",
+      "Routine actions under this project's own path (/Users/uirikuto/develop/acms/git/302x) — build/test/package/lint npm scripts — are routine; writes outside this repo are not"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(npm run deploy:*) in /Users/uirikuto/develop/acms/git/302x — deploy script execution",
+      "Bash(circleci:*) — non-standard CLI, scope to CI config changes"
+    ]
+  }
 }
